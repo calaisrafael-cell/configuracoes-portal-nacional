@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações Portal Nacional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            padding: 40px 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #f8f9fa;
+            padding: 70px 40px 40px 40px;
+            text-align: center;
+            color: #333;
+            position: relative;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .image-placeholder {
+            position: absolute;
+            left: 40px;
+            top: 15px;
+            width: 130px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+        }
+
+        .image-placeholder img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .help-button {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: white;
+            color: #00BFA5;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid #00BFA5;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .help-button:hover {
+            background: #00BFA5;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #B8479D;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.85;
+            color: #555;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .step {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 5px solid #B8479D;
+        }
+
+        .step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            padding-right: 40px;
+        }
+
+        .step-header:hover {
+            opacity: 0.8;
+        }
+
+        .arrow {
+            position: absolute;
+            right: 10px;
+            font-size: 24px;
+            color: #B8479D;
+            transition: transform 0.3s ease;
+        }
+
+        .arrow.open {
+            transform: rotate(180deg);
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #00BFA5 0%, #00a896 100%);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #B8479D;
+        }
+
+        .step-content {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.8;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, margin-top 0.4s ease;
+            margin-top: 0;
+        }
+
+        .step-content.open {
+            max-height: 5000px;
+            margin-top: 20px;
+        }
+
+        .step-content p {
+            margin-bottom: 15px;
+        }
+
+        .step-content ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .step-content li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        a {
+            color: #17c3b2;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid #17c3b2;
+        }
+
+        a:hover {
+            opacity: 0.8;
+        }
+
+        .gif-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+            border: 2px dashed #e0e0e0;
+            text-align: center;
+        }
+
+        .gif-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .gif-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .gif-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .gif-label {
+            font-size: 13px;
+            color: #999;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .content-image-placeholder {
+            position: relative;
+            width: 100%;
+            height: auto;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            margin: 20px 0;
+            overflow: visible;
+        }
+
+        .content-image-placeholder img {
+            display: block;
+            max-width: 100%;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid #17c3b2;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .info-box strong {
+            color: #17c3b2;
+        }
+
+        input[type="radio"] {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        label {
+            cursor: pointer;
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 60px 20px 30px 20px;
+            }
+
+            .logo-placeholder {
+                left: 20px;
+                top: 15px;
+                width: 100px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .step-content {
+                font-size: 14px;
+            }
+        }
+
+        /* Pop-up Contabilidade */
+        .popup-contabilidade {
+            position: fixed;
+            top: 150px;
+            left: 20px;
+            width: 220px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateX(-100%);
+            transition: all 0.5s ease;
+            overflow: hidden;
+        }
+
+        .popup-contabilidade.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .popup-contabilidade.minimized {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .popup-contabilidade.minimized .popup-content,
+        .popup-contabilidade.minimized .popup-header {
+            display: none;
+        }
+
+        .popup-contabilidade.minimized .popup-minimized-icon {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .popup-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .popup-header-title {
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .popup-header-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .popup-header-buttons button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .popup-header-buttons button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .popup-minimized-icon {
+            display: none;
+            color: white;
+            font-size: 20px;
+        }
+
+        .popup-content {
+            padding: 12px 14px;
+        }
+
+        .popup-content p {
+            margin: 0 0 8px 0;
+            color: #333;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .popup-content a {
+            color: #667eea;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .popup-content a:hover {
+            color: #764ba2;
+            border-bottom-color: #764ba2;
+        }
+
+        /* Pop-up Reforma Tributária */
+        .popup-reforma {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.8);
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .popup-reforma.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) scale(1);
+        }
+
+        .popup-reforma.minimized {
+            top: 80px;
+            left: 20px;
+            transform: translate(0, 0) scale(1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .popup-reforma.minimized .popup-reforma-content,
+        .popup-reforma.minimized .popup-reforma-header {
+            display: none;
+        }
+
+        .popup-reforma.minimized .popup-reforma-minimized-icon {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .popup-reforma-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .popup-reforma-header-title {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .popup-reforma-header-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .popup-reforma-header-buttons button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .popup-reforma-header-buttons button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .popup-reforma-minimized-icon {
+            display: none;
+            color: white;
+        }
+
+        .popup-reforma-content {
+            padding: 25px;
+        }
+
+        .popup-reforma-content p {
+            margin: 0 0 15px 0;
+            color: #444;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .popup-reforma-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Overlay para o pop-up reforma */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .popup-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Player de Vídeo */
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-modal.show {
+            display: flex;
+        }
+
+        .video-container {
+            position: relative;
+            width: 90%;
+            max-width: 860px;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .video-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: #1a1a1a;
+        }
+
+        .video-title {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .video-header-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .video-header-buttons button {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .video-header-buttons button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .speed-selector {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .speed-selector:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .speed-selector option {
+            background: #333;
+            color: white;
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Overlay para pop-up -->
+    <div id="popup-overlay" class="popup-overlay"></div>
+
+    <!-- Modal de Vídeo -->
+    <div id="video-modal" class="video-modal" onclick="closeVideoModal(event)">
+        <div class="video-container" id="video-container" onclick="event.stopPropagation()">
+            <div class="video-header">
+                <span class="video-title">📹 Passo a passo completo</span>
+                <div class="video-header-buttons">
+                    <select class="speed-selector" onchange="changeSpeed(this.value)">
+                        <option value="1">1x</option>
+                        <option value="1.5">1.5x</option>
+                        <option value="2">2x</option>
+                    </select>
+                    <button onclick="closeVideo()" title="Fechar">✕</button>
+                </div>
+            </div>
+            <video id="tutorial-video" controls controlsList="nodownload">
+                <source src="Portal_nacional_-_completo.mp4" type="video/mp4">
+                Seu navegador não suporta o elemento de vídeo.
+            </video>
+        </div>
+    </div>
+
+    <!-- Pop-up Reforma Tributária -->
+    <div id="popup-reforma" class="popup-reforma">
+        <div class="popup-reforma-minimized-icon">📋</div>
+        <div class="popup-reforma-header">
+            <span class="popup-reforma-header-title">📋 Informação Importante</span>
+            <div class="popup-reforma-header-buttons">
+                <button onclick="event.stopPropagation(); minimizeReforma();" title="Minimizar">−</button>
+                <button onclick="event.stopPropagation(); closeReforma();" title="Fechar">×</button>
+            </div>
+        </div>
+        <div class="popup-reforma-content">
+            <p>Além das atualizações exigidas pela <strong>Reforma Tributária</strong>, as prefeituras de alguns municípios estão se adaptando ao novo modelo de emissão da Nota Fiscal de Serviço (NFS-e), o <strong>Portal de Gestão da NFS-e</strong>.</p>
+            <p>Com isso, alguns dados que antes não eram obrigatórios passaram a ser exigidos.</p>
+            <p>Caso você esteja enfrentando dificuldades na emissão das notas fiscais, pode ser necessário ajustar as configurações da sua conta.</p>
+            <p>Com as informações abaixo e o apoio da sua contabilidade, você consegue realizar os ajustes seguindo o passo a passo a seguir.</p>
+        </div>
+    </div>
+
+    <!-- Pop-up Contabilidade -->
+    <div id="popup-contabilidade" class="popup-contabilidade">
+        <div class="popup-minimized-icon">💼</div>
+        <div class="popup-header">
+            <span class="popup-header-title">💼 Contabilidade</span>
+            <div class="popup-header-buttons">
+                <button onclick="event.stopPropagation(); minimizePopup();" title="Minimizar">−</button>
+                <button onclick="event.stopPropagation(); closePopup();" title="Fechar">×</button>
+            </div>
+        </div>
+        <div class="popup-content">
+            <p><strong>Ainda não possui contabilidade?</strong></p>
+            <p>Faça contato com uma de nossas <a href="https://extensoes.hotmart.com/parceiros-enotas" target="_blank">contabilidades parceiras</a>.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <!-- Espaço para o logo -->
+            <a href="https://app.enotas.com.br/" target="_blank" style="text-decoration: none;">
+                <div class="image-placeholder">
+                    <img src="images/img_png_1.png" alt="Logo eNotas" style="max-height: 45px; width: auto;">
+                </div>
+            </a>
+            <a href="https://atendimento.enotas.com.br/hc/pt-br" class="help-button">AJUDA</a>
+            <h1>Configurações Portal Nacional</h1>
+            <p>Guia completo para iniciar suas emissões pelo eNotas no modelo nacional 🚀</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Etapa 1 -->
+            <div class="step">
+                <div class="step-header" onclick="toggleStep(this)">
+                    <div class="step-number">1</div>
+                    <h2 class="step-title">Credenciamento para emissão</h2>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="step-content">
+                    <p><strong>Primeiramente valide, junto a sua contabilidade, se o seu município aderiu às emissões junto ao Portal Nacional.</strong></p>
+
+                    <p>Para que a emissão de NFS-e Nacional ocorra, é necessário que a empresa realize o credenciamento no Portal Nacional.</p>
+
+                    <ol>
+                        <li>Acesse o <a href="https://www.nfse.gov.br/EmissorNacional/Login?ReturnUrl=%2fEmissorNacional" target="_blank">Portal de Gestão NFS-e</a>.</li>
+                        <li>Clique em <strong>"Fazer primeiro acesso"</strong>.</li>
+                        <li>Selecione a opção <strong>"CNPJ"</strong> e preencha as informações solicitadas, clique em <strong>"Avançar"</strong>.</li>
+                        <li>Caso tenha realizado a declaração de IRPF, irá ser solicitado o número do recibo da mesma. Caso não, será solicitado o número do seu título de eleitor. Preencha e clique em <strong>"Avançar"</strong>.</li>
+                        <li>Informe o email e a senha que deseja utilizar para acessar o Portal Nacional, clique em <strong>"Avançar"</strong>.</li>
+                        <li>Para validar seu cadastro, acesse o seu e-mail e copie o código numérico enviado.</li>
+                        <li>Cole o código recebido no campo indicado e clique em <strong>"Avançar"</strong>.</li>
+                        <li>Clique em <strong>"Fazer login"</strong>.</li>
+                        <li>Informe os dados que utilizou para criar o acesso e clique em <strong>"Entrar"</strong>.</li>
+                        <li>Clique no ícone de engrenagem (⚙️) na parte superior esquerda da tela.</li>
+                        <li>Preencha os campos de e-mail e telefone.</li>
+                        <li>Verifique com a contabilidade da empresa qual campo deve ser assinalado referente a informação de tributos destacados na nota fiscal.</li>
+                        <li>Clique em <strong>"Salvar"</strong>.</li>
+                    </ol>
+
+                    <!-- GIF Section -->
+                    <div class="gif-section">
+                        <div class="gif-container">
+                        <img src="images/img_gif_1.gif" alt="GIF 1" style="max-width: 100%; height: auto; display: block;">
+                    </div>
+                        <p class="gif-label">Animação: Demonstração completa do processo de credenciamento</p>
+                    </div>
+
+                    <p style="font-style: italic; color: #666; font-size: 13px; margin-top: 10px;">
+                        Imagem meramente ilustrativa. Para o preenchimento dessas informações, consulte a sua contabilidade.
+                    </p>
+
+                    <!-- Info Box -->
+                    <div class="info-box">
+                        <strong>❓ Dúvidas?</strong>
+                        <p style="margin-top: 8px;">Caso ainda possua dúvidas quanto a configuração, poderá acessar este <a href="https://atendimento.enotas.com.br/hc/pt-br/articles/35773611534221--Portal-Nacional-Como-solicitar-o-credenciamento-para-Emiss%C3%A3o-de-Nota-Fiscal-de-Servi%C3%A7o-Eletr%C3%B4nica" target="_blank" style="color: #17c3b2; border-bottom: 2px solid #17c3b2;">artigo</a> completo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Etapa 2 -->
+            <div class="step">
+                <div class="step-header" onclick="toggleStep(this)">
+                    <div class="step-number">2</div>
+                    <h2 class="step-title">Configuração NFS-e eNotas</h2>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="step-content">
+                    <p><strong>Sugerimos que as configurações sejam feitas com a ajuda da sua contabilidade, são dados extremamente importantes!</strong></p>
+
+                    <p>Após realizar o credenciamento da sua empresa para emissão pelo portal nacional, siga os passos abaixo:</p>
+
+                    <ol>
+                        <li>Acesse sua conta <a href="https://app.enotas.com.br/" target="_blank">eNotas</a>.</li>
+                        <li>Vá em <strong>"Empresa"</strong> e clique em <strong>"Configurar conta"</strong> ou <strong>"Alterar Cadastro"</strong>.</li>
+                        <li>Vá a aba <strong>"Dados Municipais"</strong>.</li>
+                    </ol>
+
+                    <p style="font-style: italic; font-weight: bold; color: #666; margin: 15px 0;">
+                        Clique <a href="javascript:void(0)" onclick="openVideo()" style="color: #00BFA5; text-decoration: none; font-weight: 500;">aqui</a> para ver o vídeo do passo a passo completo.
+                    </p>
+
+                    <div style="border: 2px solid #B8479D; border-radius: 12px; padding: 20px; margin: 20px 0;">
+                        <p style="margin-bottom: 15px; font-weight: 600; color: #B8479D; font-size: 16px;">🏢 Qual o tipo de porte da sua empresa?</p>
+                        <div style="margin-left: 0;">
+                            <div style="margin-bottom: 12px;">
+                                <input type="radio" id="mei-option" name="porte" value="MEI" onchange="toggleMEIInfo()">
+                                <label for="mei-option" style="font-weight: 500;">MEI</label>
+                            </div>
+                            <div style="margin-bottom: 12px;">
+                                <input type="radio" id="me-option" name="porte" value="ME" onchange="toggleMEIInfo()">
+                                <label for="me-option" style="font-weight: 500;">ME</label>
+                            </div>
+                            <div style="margin-bottom: 12px;">
+                                <input type="radio" id="epp-option" name="porte" value="EPP" onchange="toggleMEIInfo()">
+                                <label for="epp-option" style="font-weight: 500;">EPP</label>
+                            </div>
+                            <div style="margin-bottom: 12px;">
+                                <input type="radio" id="medio-option" name="porte" value="Médio" onchange="toggleMEIInfo()">
+                                <label for="medio-option" style="font-weight: 500;">Empresa de Médio porte</label>
+                            </div>
+                            <div style="margin-bottom: 0;">
+                                <input type="radio" id="grande-option" name="porte" value="Grande" onchange="toggleMEIInfo()">
+                                <label for="grande-option" style="font-weight: 500;">Grande Empresa</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informação expandível para MEI -->
+                    <div id="mei-info" style="display: none; background: #faf5ff; border-left: 4px solid #B8479D; padding: 15px; border-radius: 6px; margin: 20px 0;">
+                        <p style="margin-bottom: 15px; font-weight: 600; color: #B8479D;">Para configuração de nota fiscal de serviço para MEI, será necessário preencher os seguintes campos:</p>
+                        
+                        <ul style="margin-left: 20px; color: #555;">
+                            <li style="margin-bottom: 10px;">Inscrição Municipal (Se aplicável)</li>
+                            <li style="margin-bottom: 10px;">Porte da empresa</li>
+                            <li style="margin-bottom: 10px;">Método de autenticação (Certificado digital ou login e senha)</li>
+                            <li style="margin-bottom: 10px;">Código de Tributação Nacional</li>
+                            <li style="margin-bottom: 10px;">Código de Tributação Municipal</li>
+                            <li style="margin-bottom: 10px;">Código NBS, Classificação Tributária e Indicador de Operação (Se aplicável)</li>
+                            <li style="margin-bottom: 10px;">Tipo de nota que irá emitir</li>
+                            <li style="margin-bottom: 10px;">Série/RPS/Lote</li>
+                            <li style="margin-bottom: 10px;">Tipo de nota padrão para novos produtos</li>
+                        </ul>
+
+                        <!-- GIF Section para MEI -->
+                        <div class="gif-section" style="margin-top: 25px;">
+                            <div class="gif-container">
+                        <img src="images/img_gif_2.gif" alt="GIF 2" style="max-width: 100%; height: auto; display: block;">
+                    </div>
+                        </div>
+
+                        <p style="font-style: italic; color: #666; font-size: 13px; margin-top: 10px;">
+                            Animação: Demonstração completa configuração MEI
+                        </p>
+
+                        <p style="font-style: italic; color: #666; font-size: 13px; margin-top: 10px;">
+                            Imagem meramente ilustrativa. Para o preenchimento dessas informações, consulte a sua contabilidade.
+                        </p>
+                    </div>
+
+                    <!-- Informação expandível para ME -->
+                    <div id="me-info" style="display: none; background: #faf5ff; border-left: 4px solid #B8479D; padding: 15px; border-radius: 6px; margin: 20px 0;">
+                        <p style="margin-bottom: 15px; font-weight: 600; color: #B8479D;">Para configuração de nota fiscal de serviço para ME, será necessário preencher os seguintes campos:</p>
+                        
+                        <ul style="margin-left: 20px; color: #555;">
+                            <li style="margin-bottom: 10px;">Inscrição Municipal (Se aplicável)</li>
+                            <li style="margin-bottom: 10px;">Porte da empresa</li>
+                            <li style="margin-bottom: 10px;">Optante do Simples Nacional</li>
+                            <li style="margin-bottom: 10px;">Emitir pelo Portal de Gestão NFS-e (Sim)</li>
+                            <li style="margin-bottom: 10px;">Regime especial de tributação</li>
+                            <li style="margin-bottom: 10px;">Regime de Apuração de Tributo do Simples Nacional</li>
+                            <li style="margin-bottom: 10px;">Método de autenticação (Certificado digital ou login e senha)</li>
+                            <li style="margin-bottom: 10px;">Código de Tributação Nacional</li>
+                            <li style="margin-bottom: 10px;">Código de Tributação Municipal</li>
+                            <li style="margin-bottom: 10px;">Alíquota ISS</li>
+                            <li style="margin-bottom: 10px;">Código NBS, Classificação Tributária e Indicador de Operação (Se aplicável)</li>
+                            <li style="margin-bottom: 10px;">Tipo de nota que irá emitir</li>
+                            <li style="margin-bottom: 10px;">Série/RPS/Lote</li>
+                            <li style="margin-bottom: 10px;">Tipo de nota padrão para novos produtos</li>
+                        </ul>
+
+                        <!-- GIF Section para ME -->
+                        <div class="gif-section" style="margin-top: 25px;">
+                            <div class="gif-container">
+                        <img src="images/img_gif_3.gif" alt="GIF 3" style="max-width: 100%; height: auto; display: block;">
+                    </div>
+                        </div>
+
+                        <p style="font-style: italic; color: #666; font-size: 13px; margin-top: 10px;">
+                            Animação: Demonstração completa configuração ME
+                        </p>
+
+                        <p style="font-style: italic; color: #666; font-size: 13px; margin-top: 10px;">
+                            Imagem meramente ilustrativa. Para o preenchimento dessas informações, consulte a sua contabilidade.
+                        </p>
+                    </div>
+
+                    <!-- Informação expandível para EPP -->
+                    <div id="epp-info" style="display: none; background: #faf5ff; border-left: 4px solid #B8479D; padding: 15px; border-radius: 6px; margin: 20px 0;">
+                        <p style="margin-bottom: 15px; font-weight: 600; color: #B8479D;">Para configuração de nota fiscal de serviço para EPP, será necessário preencher os seguintes campos:</p>
+                        
+                        <ul style="margin-left: 20px; color: #555;">
+                            <li style="margin-bottom: 10px;">Inscrição Municipal (Se aplicável)</li>
+                            <li style="margin-bottom: 10px;">Porte da empresa</li>
+                            <li style="margin-bottom: 10px;">Optante do Simples Nacional</li>
+                            <li style="margin-bottom: 10px;">Emitir pelo Portal de Gestão NFS-e (Sim)</li>
+                            <li style="margin-bottom: 10px;">Regime especial de tributação</li>
+                            <li style="margin-bottom: 10px;">Regime de Apuração de Tributo do Simples Nacional</li>
+                            <li style="margin-bottom: 10px;">Método de autenticação (Certificado digital ou login e senha)</li>
+                            <li style="margin-bottom: 10px;">Código de Tributação Nacional</li>
+                            <li style="margin-bottom: 10px;">Código de Tributação Municipal</li>
+                            <li style="margin-bottom: 10px;">Alíquota ISS</li>
+                            <li style="margin-bottom: 10px;">Código NBS, Classificação Tributária e Indicador de Operação (Se aplicável)</li>
+                            <li style="margin-bottom: 10px;">Tipo de nota que irá emitir</li>
+                            <li style="margin-bottom: 10px;">Série/RPS/Lote</li>
+                            <li style="margin-bottom: 10px;">Tipo de nota padrão para novos produtos</li>
+                        </ul>
+
+                        <!-- GIF Section para EPP -->
+                        <div class="gif-section" style="margin-top: 25px;">
+                            <div class="gif-container">
+                        <img src="images/img_gif_4.gif" alt="GIF 4" style="max-width: 100%; height: auto; display: block;">
+                    </div>
+                        </div>
+
+                        <p style="font-style: italic; color: #666; font-size: 13px; margin-top: 10px;">
+                            Animação: Demonstração completa configuração EPP
+                        </p>
+
+                        <p style="font-style: italic; color: #666; font-size: 13px; margin-top: 10px;">
+                            Imagem meramente ilustrativa. Para o preenchimento dessas informações, consulte a sua contabilidade.
+                        </p>
+                    </div>
+
+                    <!-- Informação expandível para Empresa de Médio Porte -->
+                    <div id="medio-info" style="display: none; background: #faf5ff; border-left: 4px solid #B8479D; padding: 15px; border-radius: 6px; margin: 20px 0;">
+                        <p style="margin-bottom: 15px; font-weight: 600; color: #B8479D;">Para configuração de nota fiscal de serviço para Empresa de Médio Porte, será necessário preencher os seguintes campos:</p>
+                        
+                        <ul style="margin-left: 20px; color: #555;">
+                            <li style="margin-bottom: 10px;">Inscrição Municipal (Se aplicável)</li>
+                            <li style="margin-bottom: 10px;">Porte da empresa</li>
+                            <li style="margin-bottom: 10px;">Emitir pelo Portal de Gestão NFS-e (Sim)</li>
+                            <li style="margin-bottom: 10px;">Regime especial de tributação</li>
+                            <li style="margin-bottom: 10px;">Método de autenticação (Certificado digital ou login e senha)</li>
+                            <li style="margin-bottom: 10px;">Código de Tributação Nacional</li>
+                            <li style="margin-bottom: 10px;">Código de Tributação Municipal</li>
+                            <li style="margin-bottom: 10px;">Alíquota ISS</li>
+                            <li style="margin-bottom: 10px;">Código NBS, Classificação Tributária e Indicador de Operação (Se aplicável)</li>
+                            <li style="margin-bottom: 10px;">Tipo de nota que irá emitir</li>
+                            <li style="margin-bottom: 10px;">Série/RPS/Lote</li>
+                            <li style="margin-bottom: 10px;">Tipo de nota padrão para novos produtos</li>
+                        </ul>
+
+                        <!-- GIF Section para Médio Porte -->
+                        <div class="gif-section" style="margin-top: 25px;">
+                            <div class="gif-container">
+                        <img src="images/img_gif_5.gif" alt="GIF 5" style="max-width: 100%; height: auto; display: block;">
+                    </div>
+                        </div>
+
+                        <p style="font-style: italic; color: #666; font-size: 13px; margin-top: 10px;">
+                            Animação: Demonstração completa configuração Médio Porte
+                        </p>
+
+                        <p style="font-style: italic; color: #666; font-size: 13px; margin-top: 10px;">
+                            Imagem meramente ilustrativa. Para o preenchimento dessas informações, consulte a sua contabilidade.
+                        </p>
+                    </div>
+
+                    <!-- Informação expandível para Grande Empresa -->
+                    <div id="grande-info" style="display: none; background: #faf5ff; border-left: 4px solid #B8479D; padding: 15px; border-radius: 6px; margin: 20px 0;">
+                        <p style="margin-bottom: 15px; font-weight: 600; color: #B8479D;">Para configuração de nota fiscal de serviço para Grande Empresa, será necessário preencher os seguintes campos:</p>
+                        
+                        <ul style="margin-left: 20px; color: #555;">
+                            <li style="margin-bottom: 10px;">Inscrição Municipal (Se aplicável)</li>
+                            <li style="margin-bottom: 10px;">Porte da empresa</li>
+                            <li style="margin-bottom: 10px;">Emitir pelo Portal de Gestão NFS-e (Sim)</li>
+                            <li style="margin-bottom: 10px;">Regime especial de tributação</li>
+                            <li style="margin-bottom: 10px;">Método de autenticação (Certificado digital ou login e senha)</li>
+                            <li style="margin-bottom: 10px;">Código de Tributação Nacional</li>
+                            <li style="margin-bottom: 10px;">Código de Tributação Municipal</li>
+                            <li style="margin-bottom: 10px;">Alíquota ISS</li>
+                            <li style="margin-bottom: 10px;">Código NBS, Classificação Tributária e Indicador de Operação (Se aplicável)</li>
+                            <li style="margin-bottom: 10px;">Tipo de nota que irá emitir</li>
+                            <li style="margin-bottom: 10px;">Série/RPS/Lote</li>
+                            <li style="margin-bottom: 10px;">Tipo de nota padrão para novos produtos</li>
+                        </ul>
+
+                        <!-- GIF Section para Grande Empresa -->
+                        <div class="gif-section" style="margin-top: 25px;">
+                            <div class="gif-container">
+                        <img src="images/img_gif_6.gif" alt="GIF 6" style="max-width: 100%; height: auto; display: block;">
+                    </div>
+                        </div>
+
+                        <p style="font-style: italic; color: #666; font-size: 13px; margin-top: 10px;">
+                            Animação: Demonstração completa configuração Grande Empresa
+                        </p>
+
+                        <p style="font-style: italic; color: #666; font-size: 13px; margin-top: 10px;">
+                            Imagem meramente ilustrativa. Para o preenchimento dessas informações, consulte a sua contabilidade.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Etapa 3 -->
+            <div class="step">
+                <div class="step-header" onclick="toggleStep(this)">
+                    <div class="step-number">3</div>
+                    <h2 class="step-title">Campos da NFS-e</h2>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="step-content">
+                    <p style="margin-bottom: 0;">Aqui iremos explicar onde localizar cada campo diretamente na nota fiscal de serviço já emitida.</p>
+                    <p><strong>Para o preenchimento dessas informações, consulte a sua contabilidade.</strong></p>
+                    <p>Se já possui uma nota fiscal emitida no portal, poderá consultar as informações abaixo:</p>
+
+                    <!-- Espaço para imagem geral -->
+                    <div style="width: 100%; margin: 20px 0;">
+                        <img src="images/img_jpeg_1.jpg" alt="Exemplo NFS-e" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+
+                    <!-- Inscrição Municipal -->
+                    <h3 style="color: #B8479D; font-size: 18px; margin-top: 30px; margin-bottom: 10px;">Inscrição Municipal (Se aplicável)</h3>
+                    <p>A inscrição municipal poderá ser localizada dentro dos dados do emitente. Se estiver com um hífen (<strong>"-"</strong>), coloque como <strong>"0"</strong> no eNotas.</p>
+                    <div style="width: 100%; margin: 20px 0;">
+                        <img src="images/img_jpeg_2.jpg" alt="Inscrição Municipal" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+
+                    <!-- Porte da empresa e Optante do Simples Nacional -->
+                    <h3 style="color: #B8479D; font-size: 18px; margin-top: 30px; margin-bottom: 10px;">Porte da empresa e Optante do Simples Nacional</h3>
+                    <p>O Porte da empresa e Optante do Simples Nacional, também poderá ser localizado nos dados do emitente.</p>
+                    <div style="width: 100%; margin: 20px 0;">
+                        <img src="images/img_jpeg_3.jpg" alt="Porte da Empresa" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+
+                    <!-- Alíquota ISS -->
+                    <h3 style="color: #B8479D; font-size: 18px; margin-top: 30px; margin-bottom: 10px;">Alíquota ISS</h3>
+                    <p>O campo alíquota ISS está localizado dentro de <strong>"Tributação Municipal"</strong>, como <strong>"Alíquota Aplicada"</strong>.</p>
+                    <div style="width: 100%; margin: 20px 0;">
+                        <img src="images/img_jpeg_4.jpg" alt="Alíquota ISS" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+
+                    <!-- Regime especial de tributação -->
+                    <h3 style="color: #B8479D; font-size: 18px; margin-top: 30px; margin-bottom: 10px;">Regime especial de tributação</h3>
+                    <p>O Regime especial de tributação, poderá ser localizado dentro dos campos de <strong>"Tributação Municipal"</strong>.</p>
+                    <div style="width: 100%; margin: 20px 0;">
+                        <img src="images/img_jpeg_5.jpg" alt="Regime Especial de Tributação" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+
+                    <!-- Regime de Apuração de Tributo do Simples Nacional -->
+                    <h3 style="color: #B8479D; font-size: 18px; margin-top: 30px; margin-bottom: 10px;">Regime de Apuração de Tributo do Simples Nacional</h3>
+                    <p>O campo de Regime de Apuração Tributária pelo SN, deverá ser localizado dentro dos dados do emitente.</p>
+                    <div style="width: 100%; margin: 20px 0;">
+                        <img src="images/img_jpeg_6.jpg" alt="Regime de Apuração" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+
+                    <!-- Código de Tributação Nacional -->
+                    <h3 style="color: #B8479D; font-size: 18px; margin-top: 30px; margin-bottom: 10px;">Código de Tributação Nacional</h3>
+                    <p>O Código de Tributação Nacional, está disponível dentro dos campos de <strong>"Serviço Prestado"</strong>.</p>
+                    <div style="width: 100%; margin: 20px 0;">
+                        <img src="images/img_jpeg_7.jpg" alt="Código de Tributação Nacional" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+
+                    <!-- Código de Tributação Municipal -->
+                    <h3 style="color: #B8479D; font-size: 18px; margin-top: 30px; margin-bottom: 10px;">Código de Tributação Municipal</h3>
+                    <p>Código de Tributação Municipal, está disponível dentro dos campos de <strong>"Serviço Prestado"</strong>.</p>
+                    <div style="width: 100%; margin: 20px 0;">
+                        <img src="images/img_jpeg_8.jpg" alt="Código de Tributação Municipal" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+
+                    <!-- Código NBS, Classificação Tributária e Indicador de Operação -->
+                    <h3 style="color: #B8479D; font-size: 18px; margin-top: 30px; margin-bottom: 10px;">Código NBS, Classificação Tributária e Indicador de Operação (Se aplicável)</h3>
+                    <p>Código NBS, Classificação Tributária e Indicador de Operação se aplicável, estará localizado em <strong>"Informações Complementares"</strong>.</p>
+                    <div style="width: 100%; margin: 20px 0;">
+                        <img src="images/img_jpeg_9.jpg" alt="Código NBS" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+
+                    <!-- Série/RPS -->
+                    <h3 style="color: #B8479D; font-size: 18px; margin-top: 30px; margin-bottom: 10px;">Série/RPS</h3>
+                    <p>Para configuração da série e número do próximo RPS, deverá seguir as regras abaixo:</p>
+                    <ul style="margin-left: 20px; margin-top: 15px; color: #555;">
+                        <li style="margin-bottom: 10px;"><strong>Importar Certificado Digital A1:</strong> neste cenário, a série utilizada deverá ser entre <strong>1 a 49999</strong>.</li>
+                        <li style="margin-bottom: 10px;"><strong>Autenticar com Usuário e Senha:</strong> neste cenário, a série utilizada deverá ser entre <strong>80000 a 89999</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Etapa 4 -->
+            <div class="step">
+                <div class="step-header" onclick="toggleStep(this)">
+                    <div class="step-number">4</div>
+                    <h2 class="step-title">Configuração NF-e eNotas</h2>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="step-content">
+                    <p>Devido a aplicação da reforma tributária a partir de 01/01/2026, foi adicionado um novo campo <strong>"Classificação Tributária/CST (IBS/CBS)"</strong>, para a configuração da nota de produto.</p>
+
+                    <ol>
+                        <li>Acesse sua conta <a href="https://app.enotas.com.br/" target="_blank">eNotas</a>.</li>
+                        <li>Vá em <strong>"Empresa"</strong> e clique em <strong>"Configurar conta"</strong> ou <strong>"Alterar Cadastro"</strong>.</li>
+                        <li>Vá a aba <strong>"Dados Municipais"</strong> e posteriormente na aba <strong>"Produto padrão"</strong> ou <strong>"NF-e padrão para produto físico"</strong>.</li>
+                    </ol>
+
+                    <p>Abaixo as informações necessárias para configuração da nota de produto (NF-e):</p>
+
+                    <ul style="margin-left: 20px; margin-top: 15px; color: #555;">
+                        <li style="margin-bottom: 10px;">Inscrição Estadual</li>
+                        <li style="margin-bottom: 10px;">Porte da Empresa</li> 
+                        <li style="margin-bottom: 10px;">Regime de Tributação e Optante do Simples Nacional</li>
+                        <li style="margin-bottom: 10px;">Tipo de nota que irá emitir</li>
+                        <li style="margin-bottom: 10px;">Série/Nº próxima nota/Lote</li>
+                        <li style="margin-bottom: 10px;">Tipo de nota padrão para novos produtos</li>
+                        <li style="margin-bottom: 10px;">Produto padrão ou NF-e padrão para produto físico</li>
+                    </ul>
+
+                    <!-- GIF Section -->
+                    <div class="gif-section">
+                        <div class="gif-container">
+                        <img src="images/img_gif_7.gif" alt="GIF 7" style="max-width: 100%; height: auto; display: block;">
+                    </div>
+                    </div>
+
+                    <!-- Info Box -->
+                    <div class="info-box">
+                        <strong>❓ Dúvidas?</strong>
+                        <p style="margin-top: 8px;">Caso ainda possua dúvidas quanto a configuração, poderá acessar este <a href="https://atendimento.enotas.com.br/hc/pt-br/articles/35773343446541--Menu-Gerenciar-Produtos-Como-configurar-meus-produtos-para-emitir-notas-de-produto-NF-e-na-eNotas" target="_blank" style="color: #17c3b2; border-bottom: 2px solid #17c3b2;">artigo</a> completo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Etapa 5 -->
+            <div class="step">
+                <div class="step-header" onclick="toggleStep(this)">
+                    <div class="step-number">5</div>
+                    <h2 class="step-title">Emissão nota teste</h2>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="step-content">
+                    <p>Após a configuração da empresa, será necessário emitir uma <strong>nota de teste no valor de R$ 1,00</strong>, por tipo de nota configurada, para validar a comunicação com o órgão emissor.</p>
+                    <p>Se estiver com dúvidas durante a configuração, solicitamos também que faça o envio do <strong>PDF e XML</strong> da última nota emitida com as mesmas configurações realizadas no eNotas.</p>
+                    
+                    <!-- Próximo passo -->
+                    <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #667eea;">
+                        <h4 style="margin: 0 0 15px 0; color: #667eea; font-size: 16px;">📋 Próximo passo</h4>
+                        
+                        <!-- Primeira opção -->
+                        <div style="margin-bottom: 20px; padding: 15px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                            <div style="display: flex; align-items: start; gap: 12px;">
+                                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">1</div>
+                                <div>
+                                    <h5 style="margin: 0 0 8px 0; color: #333; font-size: 15px;">Em processo de Onboarding?</h5>
+                                    <p style="margin: 0; color: #666; font-size: 14px; line-height: 1.6;">
+                                        Informe ao <strong>agente de onboarding</strong>, que está conduzindo o seu atendimento, para prosseguir com a emissão teste.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Segunda opção -->
+                        <div style="padding: 15px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                            <div style="display: flex; align-items: start; gap: 12px;">
+                                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">2</div>
+                                <div>
+                                    <h5 style="margin: 0 0 8px 0; color: #333; font-size: 15px;">Validando uma nova configuração?</h5>
+                                    <p style="margin: 0; color: #666; font-size: 14px; line-height: 1.6;">
+                                        Caso não esteja em onboarding e apenas deseja validar uma nova configuração realizada, poderá <a href="https://atendimento.enotas.com.br/hc/pt-br/articles/35773383655949-Como-emitir-uma-nota-teste" target="_blank" style="color: #667eea; text-decoration: none; font-weight: 600; border-bottom: 2px solid #667eea;">seguir esses passos</a>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Etapa 6 -->
+            <div class="step">
+                <div class="step-header" onclick="toggleStep(this)">
+                    <div class="step-number">6</div>
+                    <h2 class="step-title">Central de Ajuda</h2>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="step-content">
+                    <p>Aqui deixamos mais algumas informações sobre as configurações em nosso sistema para emissão no modelo nacional.</p>
+                    <p>Abaixo seguem alguns artigos que você poderá consultar:</p>
+
+                    <!-- Artigos Principais -->
+                    <div style="margin: 25px 0;">
+                        <ol style="margin-left: 20px; line-height: 2.2;">
+                            <li><a href="https://atendimento.enotas.com.br/hc/pt-br/articles/35774188189965--Portal-Nacional-Tudo-que-voc%C3%AA-precisa-saber-para-emitir-NFS-e-no-modelo-Nacional-na-eNotas" target="_blank">Tudo que você precisa saber para emitir NFS-e no modelo Nacional na eNotas</a></li>
+                            <li><a href="https://atendimento.enotas.com.br/hc/pt-br/articles/41498485083661--Portal-Nacional-Como-configurar-minha-conta-para-emiss%C3%A3o-pelo-portal-nacional" target="_blank">Como configurar minha conta para emissão pelo portal nacional?</a></li>
+                            <li><a href="https://atendimento.enotas.com.br/hc/pt-br/articles/37802434177165--Reforma-Tribut%C3%A1ria-O-que-preciso-saber" target="_blank">[Reforma Tributária] O que preciso saber?</a></li>
+                        </ol>
+                    </div>
+
+                    <!-- Seção de Erros e Rejeições -->
+                    <div style="margin-top: 35px; padding: 25px; background: #fff5f5; border-radius: 12px; border-left: 4px solid #e53e3e;">
+                        <h3 style="color: #c53030; font-size: 18px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                            ⚠️ Solucionando Problemas de Emissão
+                        </h3>
+                        <p style="margin-bottom: 20px; color: #555;">Caso encontre alguma rejeição ao tentar emitir sua nota fiscal, consulte os artigos abaixo para solucionar:</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <a href="https://atendimento.enotas.com.br/hc/pt-br/articles/35774015234573--Portal-Nacional-Rejei%C3%A7%C3%A3o-ao-emitir-NFS-e-Erro-ao-inserir-Dados-Pessoa-Preencha-o-formul%C3%A1rio-conforme-orienta%C3%A7%C3%B5es-abaixo" target="_blank" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: white; border-radius: 8px; border: 1px solid #fed7d7; text-decoration: none; color: #333; transition: all 0.3s ease;">
+                                <span style="color: #e53e3e; font-weight: bold;">❌</span>
+                                <span>Erro ao inserir Dados Pessoa</span>
+                            </a>
+                            
+                            <a href="https://atendimento.enotas.com.br/hc/pt-br/articles/35774034172429--Portal-Nacional-Rejei%C3%A7%C3%A3o-ao-emitir-NFS-e-A-assinatura-deve-ser-feita-com-o-certificado-digital-no-emitente-da-DPS" target="_blank" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: white; border-radius: 8px; border: 1px solid #fed7d7; text-decoration: none; color: #333; transition: all 0.3s ease;">
+                                <span style="color: #e53e3e; font-weight: bold;">❌</span>
+                                <span>A assinatura deve ser feita com o certificado digital no emitente da DPS</span>
+                            </a>
+                            
+                            <a href="https://atendimento.enotas.com.br/hc/pt-br/articles/35774006190093--Portal-Nacional-Rejei%C3%A7%C3%A3o-ao-emitir-NFS-e-Erro-ao-gerar-xml-de-envio-entre-em-contato-com-suporte-t%C3%A9cnico" target="_blank" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: white; border-radius: 8px; border: 1px solid #fed7d7; text-decoration: none; color: #333; transition: all 0.3s ease;">
+                                <span style="color: #e53e3e; font-weight: bold;">❌</span>
+                                <span>Erro ao gerar xml de envio entre em contato com suporte técnico</span>
+                            </a>
+                            
+                            <a href="https://atendimento.enotas.com.br/hc/pt-br/articles/35774034610189--Portal-Nacional-Rejei%C3%A7%C3%A3o-ao-emitir-NFS-e-N%C3%A3o-%C3%A9-permitido-informar-al%C3%ADquota-quando-o-prestador-%C3%A9-ME-EPP-opSimpNac-3" target="_blank" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: white; border-radius: 8px; border: 1px solid #fed7d7; text-decoration: none; color: #333; transition: all 0.3s ease;">
+                                <span style="color: #e53e3e; font-weight: bold;">❌</span>
+                                <span>Não é permitido informar alíquota quando o prestador é ME/EPP (opSimpNac = 3)</span>
+                            </a>
+                            
+                            <a href="https://atendimento.enotas.com.br/hc/pt-br/articles/35774034265357--Portal-Nacional-Rejei%C3%A7%C3%A3o-ao-emitir-NFS-e-A-s%C3%A9rie-transcrita-manualmente-para-a-DPS-deve-ser-um-n%C3%BAmero-dentro-da-faixa-defini" target="_blank" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: white; border-radius: 8px; border: 1px solid #fed7d7; text-decoration: none; color: #333; transition: all 0.3s ease;">
+                                <span style="color: #e53e3e; font-weight: bold;">❌</span>
+                                <span>A série transcrita manualmente para a DPS deve ser um número dentro da faixa</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Info Box Final -->
+                    <div class="info-box" style="margin-top: 25px;">
+                        <strong>💬 Ainda tem dúvidas?</strong>
+                        <p style="margin-top: 8px;">Entre em contato com nosso <a href="https://atendimento.enotas.com.br/hc/pt-br/requests/new" target="_blank" style="color: #17c3b2; border-bottom: 2px solid #17c3b2;">suporte</a> ou consulte nossa <a href="https://atendimento.enotas.com.br/hc/pt-br" target="_blank" style="color: #17c3b2; border-bottom: 2px solid #17c3b2;">Central de Ajuda completa</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== Pop-up Reforma Tributária =====
+        function showReforma() {
+            const popup = document.getElementById('popup-reforma');
+            const overlay = document.getElementById('popup-overlay');
+            popup.classList.add('show');
+            overlay.classList.add('show');
+        }
+
+        function closeReforma() {
+            const popup = document.getElementById('popup-reforma');
+            const overlay = document.getElementById('popup-overlay');
+            popup.classList.remove('show');
+            overlay.classList.remove('show');
+            // Mostrar pop-up contabilidade após 10 segundos
+            setTimeout(showPopup, 10000);
+        }
+
+        function minimizeReforma() {
+            const popup = document.getElementById('popup-reforma');
+            const overlay = document.getElementById('popup-overlay');
+            popup.classList.add('minimized');
+            overlay.classList.remove('show');
+            // Mostrar pop-up contabilidade após 10 segundos
+            setTimeout(showPopup, 10000);
+        }
+
+        function maximizeReforma() {
+            const popup = document.getElementById('popup-reforma');
+            const overlay = document.getElementById('popup-overlay');
+            popup.classList.remove('minimized');
+            overlay.classList.add('show');
+        }
+
+        // Ao clicar no pop-up reforma minimizado, expandir novamente
+        document.getElementById('popup-reforma').addEventListener('click', function(e) {
+            if (this.classList.contains('minimized')) {
+                maximizeReforma();
+            }
+        });
+
+        // ===== Pop-up Contabilidade =====
+        function showPopup() {
+            const popup = document.getElementById('popup-contabilidade');
+            popup.classList.add('show');
+        }
+
+        function closePopup() {
+            const popup = document.getElementById('popup-contabilidade');
+            popup.classList.remove('show');
+        }
+
+        function minimizePopup() {
+            const popup = document.getElementById('popup-contabilidade');
+            popup.classList.add('minimized');
+        }
+
+        function maximizePopup() {
+            const popup = document.getElementById('popup-contabilidade');
+            popup.classList.remove('minimized');
+        }
+
+        // Ao clicar no pop-up contabilidade minimizado, expandir novamente
+        document.getElementById('popup-contabilidade').addEventListener('click', function(e) {
+            if (this.classList.contains('minimized')) {
+                maximizePopup();
+            }
+        });
+
+        // ===== Player de Vídeo =====
+        function openVideo() {
+            const modal = document.getElementById('video-modal');
+            const video = document.getElementById('tutorial-video');
+            modal.classList.add('show');
+            video.currentTime = 0;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVideo() {
+            const modal = document.getElementById('video-modal');
+            const video = document.getElementById('tutorial-video');
+            modal.classList.remove('show');
+            video.pause();
+            document.body.style.overflow = 'auto';
+            // Reset speed selector
+            document.querySelector('.speed-selector').value = '1';
+            video.playbackRate = 1;
+        }
+
+        function closeVideoModal(event) {
+            if (event.target === document.getElementById('video-modal')) {
+                closeVideo();
+            }
+        }
+
+        function changeSpeed(speed) {
+            const video = document.getElementById('tutorial-video');
+            video.playbackRate = parseFloat(speed);
+        }
+
+        // ===== Inicialização =====
+        // Mostrar pop-up Reforma após 5 segundos
+        setTimeout(showReforma, 5000);
+
+        function toggleStep(header) {
+            const content = header.nextElementSibling;
+            const arrow = header.querySelector('.arrow');
+            
+            // Toggle classes
+            content.classList.toggle('open');
+            arrow.classList.toggle('open');
+        }
+
+        function toggleMEIInfo() {
+            const meiChecked = document.getElementById('mei-option').checked;
+            const meChecked = document.getElementById('me-option').checked;
+            const eppChecked = document.getElementById('epp-option').checked;
+            const medioChecked = document.getElementById('medio-option').checked;
+            const grandeChecked = document.getElementById('grande-option').checked;
+            
+            const meiInfo = document.getElementById('mei-info');
+            const meInfo = document.getElementById('me-info');
+            const eppInfo = document.getElementById('epp-info');
+            const medioInfo = document.getElementById('medio-info');
+            const grandeInfo = document.getElementById('grande-info');
+            
+            // Limpar todas as seções
+            meiInfo.style.display = 'none';
+            meInfo.style.display = 'none';
+            eppInfo.style.display = 'none';
+            medioInfo.style.display = 'none';
+            grandeInfo.style.display = 'none';
+            
+            // Mostrar apenas a selecionada
+            if (meiChecked) {
+                meiInfo.style.display = 'block';
+            } else if (meChecked) {
+                meInfo.style.display = 'block';
+            } else if (eppChecked) {
+                eppInfo.style.display = 'block';
+            } else if (medioChecked) {
+                medioInfo.style.display = 'block';
+            } else if (grandeChecked) {
+                grandeInfo.style.display = 'block';
+            }
+        }
+    </script>
+
+    <!-- Footer -->
+    <div style="padding: 30px 20px 40px 20px; text-align: center; color: #666; font-size: 14px;">
+        <p style="margin: 0;">
+            © 2026 eNotas - Todos os direitos reservados. | <a href="https://enotas.com.br/termos-de-uso/" target="_blank" style="color: #00BFA5; text-decoration: none; font-weight: 500;">Termos e condições de uso.</a>
+        </p>
+    </div>
+
+     <script>
+        // Envia a altura do conteúdo para a página pai
+        function enviarAltura() {
+            const altura = document.body.scrollHeight;
+            window.parent.postMessage({
+                type: 'resize',
+                height: altura
+            }, '*');
+        }
+        
+        // Envia ao carregar
+        window.addEventListener('load', enviarAltura);
+        
+        // Envia quando houver mudanças (accordion abrindo/fechando)
+        const observer = new MutationObserver(enviarAltura);
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true
+        });
+        
+        // Também envia a cada 500ms para garantir
+        setInterval(enviarAltura, 500);
+    </script>
+
+</body>
+</html>
